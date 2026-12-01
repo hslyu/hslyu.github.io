@@ -328,6 +328,15 @@ miscellaneous:
       author: Hyeonsu Lyu
       registration: C-2019-034510
   projects:
+    - period: 2026 - 2029
+      program: 투·융자연계기술개발사업 — 딥테크 챌린지 프로젝트(DCP, 기술도전형)
+      ministry: Ministry of SMEs and Startups (MSS)
+      agency: Korea Technology and Information Promotion Agency for SMEs (TIPA)
+      title: Development of an RF-Vision Fusion-Based Edge AI Integrated Safety and Management System
+      acknowledge: RS-2026-25588475
+      contributions:
+        - Participated in the ORBRO-led Deep Tech Challenge Project as a researcher at Seoul National University, a joint research institution.
+      keywords: RF–vision fusion, edge AI, integrated safety and management
     - period: 2024 - 2028
       program: 차세대네트워크(6G)산업기술개발
       ministry: Ministry of Science and ICT (MSIT)
