@@ -233,6 +233,11 @@ miscellaneous:
       venue: Proc. KICS Winter Conf.
       date: February 2021
   patents:
+    - title: Method for Compensating Accuracy-Delay Trade-Off via Token-Level Uncertainty in LLM Task Offloading
+      inventors: Hyun Jong Yang; Yumin Kim; Hyeonsu Lyu; Minjae Lee
+      jurisdiction: KR
+      application: 10-2026-0245254
+      status: Filed
     - title: Method and Apparatus for Prediction-Uncertainty-Based LDPC Re-Decoding of V2X Safety Messages
       inventors: Hyun Jong Yang; Sojeong Park; Hyeonsu Lyu; Minwoo Kim
       jurisdiction: KR
