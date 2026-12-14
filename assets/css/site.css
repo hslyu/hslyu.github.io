@@ -1226,8 +1226,8 @@ article:has(.publications-content-marker) .publications .abbr figure:has(.previe
   object-position: top center;
 }
 
-article:has(.publications-content-marker) .publications .abbr figure:has(.preview[src$="2026_arxiv_globecomw.jpg"]) {
-  --publication-preview-aspect: 800 / 338;
+article:has(.publications-content-marker) .publications .abbr figure:has(.preview[src$="2026_scenebaker_paris.gif"]) {
+  --publication-preview-aspect: 16 / 9;
 }
 
 @media (max-width: 575px) {
