@@ -1,0 +1,12 @@
+{% comment %}Keep generated actions and setup. The header uses the same shortcut label on every platform.{% endcomment %}
+{% capture search_assets %}{% al_search_assets %}{% endcapture %}
+{% capture shortcut_script %}<script src="{{ '/assets/al_search/js/shortcut-key.js' | relative_url }}"></script>{% endcapture %}
+{{ search_assets | remove: shortcut_script | replace_first: 'type="module" src=', 'type="module" data-search-module=' }}
+{% comment %}Inert until search intent. Discover dependencies from the plugin instead of maintaining a file list.{% endcomment %}
+<template id="search-preloads">
+  {% for asset in site.static_files %}
+    {% if asset.path contains 'assets/al_search/js/search/' and asset.extname == '.js' %}
+      <link rel="modulepreload" href="{{ asset.path | relative_url }}">
+    {% endif %}
+  {% endfor %}
+</template>

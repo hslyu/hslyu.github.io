@@ -21,11 +21,11 @@ nav: false
     </p>
     <div class="demo-detail-comparison">
       <figure>
-        <img src="{{ '/assets/demos/pinching-warehouse-twin/isaac-camera-layout.jpg' | relative_url }}" alt="Shared ceiling-camera layout in the Isaac Sim warehouse" loading="lazy">
+        <img src="{{ '/assets/demos/pinching-warehouse-twin/isaac-camera-layout.jpg' | relative_url }}" width="1200" height="1058" alt="Shared ceiling-camera layout in the Isaac Sim warehouse" loading="lazy">
         <figcaption>Camera locations overlaid on the Isaac Sim warehouse.</figcaption>
       </figure>
       <figure>
-        <img src="{{ '/assets/demos/pinching-warehouse-twin/sionna-camera-layout.jpg' | relative_url }}" alt="Shared ceiling-camera layout in the Sionna RT warehouse" loading="lazy">
+        <img src="{{ '/assets/demos/pinching-warehouse-twin/sionna-camera-layout.jpg' | relative_url }}" width="1200" height="1058" alt="Shared ceiling-camera layout in the Sionna RT warehouse" loading="lazy">
         <figcaption>The same camera grid transferred to Sionna RT.</figcaption>
       </figure>
     </div>
@@ -38,11 +38,11 @@ nav: false
     </p>
     <div class="demo-detail-comparison">
       <figure>
-        <img src="{{ '/assets/demos/pinching-warehouse-twin/isaac-object-layout.jpg' | relative_url }}" alt="Warehouse object placement in Isaac Sim" loading="lazy">
+        <img src="{{ '/assets/demos/pinching-warehouse-twin/isaac-object-layout.jpg' | relative_url }}" width="1200" height="1058" alt="Warehouse object placement in Isaac Sim" loading="lazy">
         <figcaption>Object placement in the Isaac Sim bird's-eye view.</figcaption>
       </figure>
       <figure>
-        <img src="{{ '/assets/demos/pinching-warehouse-twin/sionna-object-layout.jpg' | relative_url }}" alt="Warehouse object placement in Sionna RT" loading="lazy">
+        <img src="{{ '/assets/demos/pinching-warehouse-twin/sionna-object-layout.jpg' | relative_url }}" width="1200" height="1058" alt="Warehouse object placement in Sionna RT" loading="lazy">
         <figcaption>Corresponding object placement in the Sionna RT scene.</figcaption>
       </figure>
     </div>
@@ -55,11 +55,11 @@ nav: false
     </p>
     <div class="demo-detail-comparison">
       <figure>
-        <img src="{{ '/assets/demos/pinching-warehouse-twin/isaac-detection.jpg' | relative_url }}" alt="Detected iw.hub robot at its Isaac Sim pose" loading="lazy">
+        <img src="{{ '/assets/demos/pinching-warehouse-twin/isaac-detection.jpg' | relative_url }}" width="640" height="360" alt="Detected iw.hub robot at its Isaac Sim pose" loading="lazy">
         <figcaption>Robot placement verified with Isaac Sim synthetic ground-truth detection.</figcaption>
       </figure>
       <figure>
-        <img class="demo-detail-rotate-180" src="{{ '/assets/demos/pinching-warehouse-twin/sionna-scene.jpg' | relative_url }}" alt="The iw.hub robot transferred to the matching Sionna RT pose" loading="lazy">
+        <img class="demo-detail-rotate-180" src="{{ '/assets/demos/pinching-warehouse-twin/sionna-scene.jpg' | relative_url }}" width="960" height="540" alt="The iw.hub robot transferred to the matching Sionna RT pose" loading="lazy">
         <figcaption>The same robot pose represented in the Sionna RT scene.</figcaption>
       </figure>
     </div>
@@ -71,7 +71,7 @@ nav: false
       Pinch points distributed along the waveguides are modeled as transmitters at 28 GHz. Sionna RT traces representative line-of-sight and reflected paths from an active pinch point to the receiver through the completed warehouse scene.
     </p>
     <figure>
-      <img src="{{ '/assets/demos/pinching-warehouse-twin/ray-tracing.jpg' | relative_url }}" alt="Representative Sionna RT paths between a pinching antenna and the warehouse receiver" loading="lazy">
+      <img src="{{ '/assets/demos/pinching-warehouse-twin/ray-tracing.jpg' | relative_url }}" width="1200" height="1050" alt="Representative Sionna RT paths between a pinching antenna and the warehouse receiver" loading="lazy">
       <figcaption>Representative propagation paths from the selected pinch point to the receiver.</figcaption>
     </figure>
   </section>
@@ -82,7 +82,7 @@ nav: false
       The traced paths are coherently combined to estimate the OFDM channel at the receiver. The upper plot shows frequency-selective received power, while the lower plot shows unwrapped channel phase across the baseband subcarriers.
     </p>
     <figure>
-      <img src="{{ '/assets/demos/pinching-warehouse-twin/channel-response.jpg' | relative_url }}" alt="Received power and unwrapped phase of the simulated pinching-antenna OFDM channel" loading="lazy">
+      <img src="{{ '/assets/demos/pinching-warehouse-twin/channel-response.jpg' | relative_url }}" width="1200" height="764" alt="Received power and unwrapped phase of the simulated pinching-antenna OFDM channel" loading="lazy">
       <figcaption>Estimated OFDM channel response obtained from the ray-tracing paths.</figcaption>
     </figure>
   </section>

@@ -1,0 +1,33 @@
+{% comment %}The theme disables scaling for bibliography figures. Keep originals for full-size links and animated previews.{% endcomment %}
+{% assign image_url = include.path | relative_url %}
+{% assign extension = include.path | split: '.' | last %}
+{% assign suffix = extension | prepend: '.' %}
+{% assign image_base = image_url | remove: suffix %}
+{% assign sizes = include.sizes | remove: '"' | replace: '95vw', 'min(55vw, 210px)' %}
+{% assign widths = site.imagemagick.widths %}
+{% if include.path contains '/publication_preview/' %}
+  {% assign widths = widths | where_exp: 'width', 'width <= 800' %}
+  {% assign sizes = 'auto, (max-width: 575px) 95vw, 210px' %}
+{% endif %}
+<figure>
+  <picture>
+    {% if site.imagemagick.enabled %}
+      {% if extension == 'jpg' or extension == 'jpeg' or extension == 'png' %}
+        <source
+          type="image/webp"
+          sizes="{{ sizes }}"
+          srcset="{% for width in widths %}{{ image_base }}-{{ width }}.webp {{ width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+        >
+      {% endif %}
+    {% endif %}
+    <img
+      src="{% if include.cache_bust %}{{ image_url | bust_file_cache }}{% else %}{{ image_url }}{% endif %}"
+      class="{{ include.class }}"
+      alt="{{ include.alt | escape }}"
+      loading="{{ include.loading }}"
+      {% if include.zoomable %}
+        data-zoomable
+      {% endif %}
+    >
+  </picture>
+</figure>

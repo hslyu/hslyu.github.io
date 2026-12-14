@@ -32,18 +32,47 @@
     mobileViewport.addEventListener("change", updateLinks);
   };
 
+  const initializeSearch = () => {
+    const moduleUrl = document.querySelector("script[data-search-module]")?.dataset.searchModule;
+    const button = document.querySelector("#search-toggle");
+    const search = document.querySelector("ninja-keys");
+    if (!moduleUrl || !button || !search) return;
+
+    // Once upgraded, al_search handles both the button and the keyboard shortcut.
+    const preload = () => {
+      const hints = document.getElementById("search-preloads");
+      if (hints) document.head.append(hints.content);
+      return import(moduleUrl);
+    };
+    const warmUp = () => preload().catch(() => {});
+    const open = async () => {
+      if (search.open || button.hasAttribute("aria-busy")) return;
+      button.setAttribute("aria-busy", "true");
+      try {
+        await preload();
+        await search.updateComplete;
+        window.openSearchModal();
+      } catch {
+        button.title = "Search could not load. Reload the page to try again.";
+      } finally {
+        button.removeAttribute("aria-busy");
+      }
+    };
+    button.addEventListener("pointerenter", warmUp, { once: true });
+    button.addEventListener("focus", warmUp, { once: true });
+    button.addEventListener("click", open);
+    document.addEventListener("keydown", (event) => {
+      if (search.open || event.isComposing || event.altKey || event.shiftKey) return;
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        open();
+      }
+    });
+  };
+
   const initializeHeader = () => {
     const navbar = document.querySelector("#navbar");
     if (!navbar) return;
-
-    const profileTitle = document.querySelector(".post-header:has(+ article > .profile) .post-title");
-    if (profileTitle && !navbar.querySelector(".navbar-brand")) {
-      const brand = document.createElement("a");
-      brand.className = "navbar-brand title font-weight-lighter navbar-home-brand";
-      brand.href = "/";
-      brand.append(...[...profileTitle.childNodes].map((node) => node.cloneNode(true)));
-      navbar.querySelector(".container").prepend(brand);
-    }
 
     const updateHeight = () => document.documentElement.style.setProperty("--site-header-height", `${navbar.getBoundingClientRect().height}px`);
     new ResizeObserver(updateHeight).observe(navbar);
@@ -106,20 +135,8 @@
   };
 
   const initializeRandomAccent = () => {
-    const themeToggle = document.querySelector("#light-toggle");
-    const container = themeToggle?.closest(".toggle-container");
-    if (!container || container.querySelector("#random-color-toggle")) return;
-
-    const button = document.createElement("button");
-    const wheel = document.createElement("span");
-    button.id = "random-color-toggle";
-    button.type = "button";
-    button.title = "Choose a random accent color";
-    button.setAttribute("aria-label", button.title);
-    wheel.className = "random-color-wheel";
-    wheel.setAttribute("aria-hidden", "true");
-    button.append(wheel);
-    container.insertBefore(button, themeToggle);
+    const button = document.querySelector("#random-color-toggle");
+    if (!button) return;
 
     const updateButtonLabel = (accent) => {
       const label = `Accent color: ${accent.name} (${accent.hex}). Choose another random accent color`;
@@ -279,42 +296,28 @@
       video.poster = video.dataset.poster;
       delete video.dataset.poster;
     }
-    if (video.dataset.src) {
-      video.src = video.dataset.src;
-      delete video.dataset.src;
-      video.preload = "metadata";
-      video.load();
-    }
+    video.preload = "metadata";
   };
 
-  const waitForDemoMetadata = (video) => {
-    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) return Promise.resolve();
-
-    return new Promise((resolve) => {
-      let timeout;
-      const finish = () => {
-        window.clearTimeout(timeout);
-        video.removeEventListener("loadedmetadata", finish);
-        video.removeEventListener("error", finish);
-        resolve();
-      };
-
-      video.addEventListener("loadedmetadata", finish, { once: true });
-      video.addEventListener("error", finish, { once: true });
-      timeout = window.setTimeout(finish, 5000);
-    });
-  };
-
-  const initializeDemoLoading = async () => {
-    const groups = [...document.querySelectorAll(".misc-demo-group")];
-
-    for (const group of groups) {
-      const videos = [...group.querySelectorAll("video")];
+  const initializeDemoLoading = () => {
+    const videos = document.querySelectorAll(".misc-demo-local-video");
+    if (!videos.length) return;
+    if (!("IntersectionObserver" in window)) {
       videos.forEach(prepareDemoVideo);
-      await Promise.all(videos.map(waitForDemoMetadata));
-
-      if ("requestIdleCallback" in window) await new Promise((resolve) => window.requestIdleCallback(resolve, { timeout: 500 }));
+      return;
     }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          prepareDemoVideo(entry.target);
+        }
+      },
+      { rootMargin: "240px 0px" }
+    );
+    videos.forEach((video) => observer.observe(video));
   };
 
   const initializeLocalDemoPlayers = () => {
@@ -336,6 +339,7 @@
   const initialize = () => {
     initializePublicationFigures();
     initializeRandomAccent();
+    initializeSearch();
     initializeHeader();
     initializePublications();
     initializeSectionNavigation(".experience-content-marker", "article .cv > h2[id]", (heading) => heading.nextElementSibling);

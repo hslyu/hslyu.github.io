@@ -126,7 +126,7 @@ serve() {
   check_build_tools
   render_cv
   bundle exec jekyll clean
-  exec bundle exec jekyll serve --livereload
+  exec bundle exec ruby -r "${repo_root}/bin/portfolio-media-range" -S jekyll serve --livereload
 }
 
 publish() {

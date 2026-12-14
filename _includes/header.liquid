@@ -1,0 +1,65 @@
+<header>
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand title font-weight-lighter{% if page.url == '/' %} navbar-home-brand{% endif %}" href="{{ '/' | relative_url }}">
+        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+        {{ site.last_name }}
+      </a>
+      <button
+        class="navbar-toggler collapsed navbar-toggler-main"
+        type="button"
+        data-nav-toggle="navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
+        <ul class="navbar-nav navbar-menu-list flex-nowrap">
+          {% assign home = site.pages | where: 'permalink', '/' %}
+          {% assign tabs = site.pages | where: 'nav', true | sort: 'nav_order' %}
+          {% assign navigation = home | concat: tabs %}
+          {% for tab in navigation %}
+            {% assign active = false %}
+            {% if page.url == tab.url or tab.url != '/' and page.url contains tab.url %}
+              {% assign active = true %}
+            {% endif %}
+            <li class="nav-item{% if active %} active{% endif %}">
+              <a
+                class="nav-link"
+                href="{{ tab.url | relative_url }}"
+                {% if active %}
+                  aria-current="true"
+                {% endif %}
+              >
+                {{- tab.title | escape -}}
+              </a>
+            </li>
+          {% endfor %}
+          {% if site.search_enabled %}
+            <li class="nav-item">
+              <button id="search-toggle" type="button" title="Search" aria-label="Open search" aria-keyshortcuts="Control+k Meta+k">
+                <span class="nav-link">ctrl K <i class="fa-solid fa-magnifying-glass"></i></span>
+              </button>
+            </li>
+          {% endif %}
+          {% if site.enable_darkmode %}
+            <li class="toggle-container">
+              <button id="random-color-toggle" type="button" title="Choose a random accent color" aria-label="Choose a random accent color">
+                <span class="random-color-wheel" aria-hidden="true"></span>
+              </button>
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              </button>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

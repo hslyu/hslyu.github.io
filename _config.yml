@@ -6,8 +6,9 @@ description: Hyeonsu Lyu is a researcher working at the intersection of wireless
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
   Hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+  · <a href="/color-pilot/">Color pilot</a>
   <br>Unauthorized collection of email addresses posted on this website is prohibited.
-  <script defer src="/assets/js/site.js?v=20261008-responsive"></script>
+  <script defer src="/assets/js/site.js?v=20261214-header"></script>
 keywords: wireless communications, artificial intelligence, robotics, mobile robots
 lang: en
 icon: logo.png
@@ -126,8 +127,8 @@ max_author_limit: 3
 more_authors_animation_delay: 10
 enable_publication_thumbnails: true
 enable_publication_badges:
-  altmetric: true
-  dimensions: true
+  altmetric: false
+  dimensions: false
   google_scholar: true
   inspirehep: true
 filtered_bibtex_keywords:
@@ -171,7 +172,8 @@ imagemagick:
   enabled: true
   widths: [480, 800, 1400]
   input_directories: [assets/img/]
-  input_formats: [.jpg, .jpeg, .png, .tiff, .gif]
+  # Animated previews use the original GIFs.
+  input_formats: [.jpg, .jpeg, .png, .tiff]
   output_formats:
     webp: "-auto-orient -quality 85"
 lazy_loading_images: true
@@ -213,12 +215,6 @@ third_party_libraries:
       css: "https://cdn.jsdelivr.net/npm/mdbootstrap@{{version}}/css/mdb.min.css"
       js: "https://cdn.jsdelivr.net/npm/mdbootstrap@{{version}}/js/mdb.min.js"
     version: "4.20.0"
-  scholar-icons:
-    integrity:
-      css: "sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY="
-    url:
-      css: "https://cdn.jsdelivr.net/npm/scholar-icons@{{version}}/css/scholar-icons.css"
-    version: "1.0.3"
   tocbot:
     integrity:
       css: "sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0="

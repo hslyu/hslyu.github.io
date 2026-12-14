@@ -21,11 +21,11 @@ nav: false
     </p>
     <div class="demo-detail-comparison usrp-testbed-photos">
       <figure>
-        <img src="{{ '/assets/demos/multihop-usrp/lab-bench.jpg' | relative_url }}" alt="Multi-USRP and RF measurement equipment arranged on a laboratory bench" loading="lazy">
+        <img src="{{ '/assets/demos/multihop-usrp/lab-bench.jpg' | relative_url }}" width="2048" height="1152" alt="Multi-USRP and RF measurement equipment arranged on a laboratory bench" loading="lazy">
         <figcaption>Laboratory setup combining SDR, networking, and RF measurement equipment.</figcaption>
       </figure>
       <figure>
-        <img src="{{ '/assets/demos/multihop-usrp/full-testbed.jpg' | relative_url }}" alt="Three host computers connected through a rack-mounted network switch to three USRP radios" loading="lazy">
+        <img src="{{ '/assets/demos/multihop-usrp/full-testbed.jpg' | relative_url }}" width="1012" height="1800" alt="Three host computers connected through a rack-mounted network switch to three USRP radios" loading="lazy">
         <figcaption>Three-host and three-USRP setup connected through the rack-mounted network infrastructure.</figcaption>
       </figure>
     </div>
@@ -82,7 +82,7 @@ nav: false
       A PRACH-like Zadoff–Chu waveform with sequence length N<sub>ZC</sub> = 839 and cyclic shift N<sub>CS</sub> = 13 is transmitted from the host as a timing probe for the host-to-USRP path. This configuration supports 64 long preambles. The host records the transmission timestamp, and the receiving USRP identifies the waveform's correlation peak; their difference provides the end-to-end latency estimate.
     </p>
     <figure>
-      <img src="{{ '/assets/demos/multihop-usrp/tx-waveform.png' | relative_url }}" alt="Real component, imaginary component, amplitude, and phase of the transmitted Zadoff-Chu waveform" loading="lazy">
+      <img src="{{ '/assets/demos/multihop-usrp/tx-waveform.png' | relative_url }}" width="1000" height="800" alt="Real component, imaginary component, amplitude, and phase of the transmitted Zadoff-Chu waveform" loading="lazy">
       <figcaption>Host-generated Zadoff–Chu timing probe shown as real, imaginary, amplitude, and phase components.</figcaption>
     </figure>
     <div class="usrp-processing-flow" aria-label="Host-to-USRP latency measurement processing flow">
@@ -90,11 +90,11 @@ nav: false
     </div>
     <div class="demo-detail-comparison">
       <figure>
-        <img src="{{ '/assets/demos/multihop-usrp/rx-amplitude.png' | relative_url }}" alt="Overview and detail plots of the received waveform amplitude" loading="lazy">
+        <img src="{{ '/assets/demos/multihop-usrp/rx-amplitude.png' | relative_url }}" width="1000" height="600" alt="Overview and detail plots of the received waveform amplitude" loading="lazy">
         <figcaption>Received amplitude overview and sample-level detail.</figcaption>
       </figure>
       <figure>
-        <img src="{{ '/assets/demos/multihop-usrp/rx-correlation.png' | relative_url }}" alt="Correlation magnitude with a detected peak lag" loading="lazy">
+        <img src="{{ '/assets/demos/multihop-usrp/rx-correlation.png' | relative_url }}" width="1000" height="400" alt="Correlation magnitude with a detected peak lag" loading="lazy">
         <figcaption>The correlation peak marks the host-generated probe's arrival at the USRP.</figcaption>
       </figure>
     </div>
@@ -140,7 +140,7 @@ nav: false
       The correlation peak at the USRP is aligned with the host's transmitter VITA timestamp to estimate the host-to-USRP delay across the networked SDR path. The reference measurement reports an approximately 0.27-second interval between host transmission and the detected receive event.
     </p>
     <figure>
-      <img src="{{ '/assets/demos/multihop-usrp/latency-correlation.png' | relative_url }}" alt="Correlation plot marking the transmitted timestamp and detected receive peak" loading="lazy">
+      <img src="{{ '/assets/demos/multihop-usrp/latency-correlation.png' | relative_url }}" width="1000" height="400" alt="Correlation plot marking the transmitted timestamp and detected receive peak" loading="lazy">
       <figcaption>Tx timestamp and correlation peak shown on a common capture timeline.</figcaption>
     </figure>
   </section>

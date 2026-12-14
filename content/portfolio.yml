@@ -141,6 +141,10 @@ miscellaneous:
           embed: "https://www.youtube-nocookie.com/embed/Ujejat7-jqY"
         - title: Isaac Sim to Sionna
           embed: "https://www.youtube-nocookie.com/embed/fiiPhmkcFIc"
+        - title: SceneBaker — Sionna RT at GLOBECOM 2026
+          paper: scenebaker
+          video: "/assets/videos/scenebaker-linkedin.mp4"
+          thumbnail: "/assets/img/demo_preview/scenebaker-linkedin.jpg"
     - title: Drone SITL and Real-World RF Testing
       videos:
         - title: Multi-hop USRP RF Testbed

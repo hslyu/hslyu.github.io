@@ -109,6 +109,25 @@ nav_order: 2
 {% capture publications_markup %}{{ entry_head }}{{ entry_marker }}{{ entry_tail }}{% endcapture %}
 {% endfor %}
 
+{% for group in site.data.portfolio.miscellaneous.demo_groups %}
+{% assign paper_demos = group.videos | where_exp: 'demo', 'demo.paper' %}
+{% for demo in paper_demos %}
+{% capture entry_marker %}id="{{ demo.paper }}"{% endcapture %}
+{% if publications_markup contains entry_marker %}
+{% assign entry_head = publications_markup | split: entry_marker | first %}
+{% assign entry_tail = publications_markup | split: entry_marker | last %}
+{% assign entry_periodical_parts = entry_tail | split: '<div class="periodical">' %}
+{% assign note_markup = entry_periodical_parts[2] | split: '</div>' | first %}
+{% capture original_note %}<div class="periodical">{{ note_markup }}</div>{% endcapture %}
+{% capture note_with_demo %}<div class="periodical">{{ note_markup | strip }} · <a href="{{ '/demos/' | relative_url }}#{{ demo.paper }}" aria-label="Demo for {{ demo.title }}">Demo</a></div>{% endcapture %}
+{% if note_markup contains 'Accepted' %}
+{% assign entry_tail = entry_tail | replace_first: original_note, note_with_demo %}
+{% capture publications_markup %}{{ entry_head }}{{ entry_marker }}{{ entry_tail }}{% endcapture %}
+{% endif %}
+{% endif %}
+{% endfor %}
+{% endfor %}
+
 {% assign title_break_specs = 'airgc_cd:62,joint_optimization:62,dcfnet:64,end_to_end:64,active_starris:59,secure_multihop:39,unveiling_hidden:60,noniterative_aerial:59,secure_connection:58,accuracy_delay:42,fed_zoe:64,replace_perturb:50,privacy_uav:46' | split: ',' %}
 {% for title_break_spec in title_break_specs %}
 {% assign title_break_parts = title_break_spec | split: ':' %}
